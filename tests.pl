@@ -60,4 +60,9 @@ run_tests:-
 	t(game_lost(NY), 'lost: no YOU rule'),
 	f(game_won(NY), 'not won: no YOU rule'),
 	board(you_gone, YG), update_properties(YG),
-	t(game_lost(YG), 'lost: YOU rule but no such object').
+	t(game_lost(YG), 'lost: YOU rule but no such object'),
+	board(rules, R2), update_properties(R2),
+	f(handle_sink([water/o,rock/o], [water/o,rock/o]), 'sink: wrong output is rejected'),
+	f(handle_defeat([baba/o,skull/o], [baba/o,skull/o]), 'defeat: wrong output is rejected'),
+	retractall(property(you, _)),
+	t((handle_defeat([baba/o,skull/o], C10), C10 == [baba/o,skull/o]), 'defeat: no property(you) fact, unchanged').

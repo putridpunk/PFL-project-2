@@ -80,19 +80,21 @@ is_you(Names, Name/o):- memberchk(Name, Names).
 % DEFEAT - check if a You entered a Defeat cell and handle that
 % This predicate will be tested with the corrector
 handle_defeat(Cell, NewCell):-
-	has_prop(defeat, Cell), !,
-	property(you, Names),
-	exclude(is_you(Names), Cell, Rest),
-	( Rest == [] -> NewCell = [empty/o] ; NewCell = Rest ).
-handle_defeat(Cell, Cell).
+	(   has_prop(defeat, Cell)
+	->  (   property(you, Names) -> true ; Names = [] ),
+	    exclude(is_you(Names), Cell, Rest),
+	    (   Rest == [] -> NewCell = [empty/o] ; NewCell = Rest )
+	;   NewCell = Cell
+	).
 
 % handle_sink(+Cell, -NewCell)
 % SINK - check if something entered a sink cell and handle that
 % This predicate will be tested with the corrector
-handle_sink(Cell, [empty/o]):-
-	Cell = [_, _|_],
-	has_prop(sink, Cell), !.
-handle_sink(Cell, Cell).
+handle_sink(Cell, NewCell):-
+	(   Cell = [_, _|_], has_prop(sink, Cell)
+	->  NewCell = [empty/o]
+	;   NewCell = Cell
+	).
 
 
 % game_won(+Board)
